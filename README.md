@@ -68,9 +68,7 @@ D:\Niên luận ngành ATTT\LLM with Antigravity\
 
 ---
 
-## 2. Hướng dẫn Chạy Giao diện Web Sản phẩm hằng ngày & lúc Bảo vệ Đồ án
-
-*(Vì toàn bộ trọng số AI đã được huấn luyện và lưu sẵn trong `models/`, bạn **không cần chạy lại** các file trong `training/` mà mở thẳng Web lên dùng ngay!).*
+## 2. Hướng dẫn Chạy Giao diện Web
 
 Mở Terminal **Git Bash (`MINGW64`)** trong VS Code tại thư mục gốc dự án và chạy:
 
