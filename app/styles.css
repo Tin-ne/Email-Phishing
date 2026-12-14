@@ -1,0 +1,212 @@
+html,
+body,
+gradio-app {
+    width: 100% !important;
+    background: #101010 !important;
+    color-scheme: dark;
+}
+
+.gradio-container {
+    width: 100% !important;
+    max-width: 1360px !important;
+    min-height: 100vh;
+    margin: 0 auto !important;
+    padding: 24px 32px 44px !important;
+    box-sizing: border-box !important;
+    color: #eee !important;
+    background: #101010 !important;
+    font-family: Arial, sans-serif !important;
+    --body-background-fill: #101010;
+    --body-text-color: #eee;
+    --block-background-fill: #262626;
+    --block-border-color: #383838;
+    --block-label-text-color: #dedede;
+    --input-background-fill: #262626;
+    --input-border-color: #383838;
+    --input-placeholder-color: #858585;
+    --border-color-primary: #383838;
+    --border-color-accent: #f45d00;
+    --background-fill-primary: #101010;
+    --background-fill-secondary: #262626;
+    --color-accent: #f45d00;
+    --color-accent-soft: #312116;
+}
+
+.gradio-container .fillable,
+.gradio-container main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#page-title h1 {
+    margin: 0 0 8px;
+    color: #f5f5f5;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+#email-tabs { border: 0; background: transparent; }
+#email-tabs [role="tablist"] {
+    gap: 0;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #383838;
+    box-shadow: none;
+}
+#email-tabs [role="tablist"] button {
+    padding: 12px 18px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: #dedede;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: none;
+}
+#email-tabs [role="tablist"] button.selected,
+#email-tabs [role="tablist"] button[aria-selected="true"] {
+    color: #ff782e;
+    border-bottom-color: #f45d00;
+    background: transparent;
+}
+#email-tabs [role="tabpanel"] { padding: 0; border: 0; background: transparent; }
+
+#email-upload,
+#text-inputs,
+#result-card,
+#shap-plot {
+    border: 1px solid #383838;
+    border-radius: 5px;
+    background: #262626;
+    box-shadow: 0 1px 3px #0002;
+}
+#email-upload { width: 100%; min-height: 186px; }
+#email-upload .wrap { border: 0; background: transparent; }
+#text-inputs,
+#result-card { padding: 14px; }
+#text-inputs > div,
+#result-card > div { background: transparent; }
+#email-subject,
+#email-body,
+#conclusion { border: 0; background: transparent; box-shadow: none; }
+#email-subject label,
+#email-body label,
+#conclusion label { padding: 0; background: transparent; }
+#email-subject textarea,
+#email-body textarea,
+#conclusion textarea {
+    padding: 12px 14px;
+    border: 1px solid #383838;
+    border-radius: 3px;
+    color: #eee;
+    background: #262626;
+    font-size: 15px;
+    line-height: 1.6;
+    box-shadow: none;
+}
+#email-subject textarea { min-height: 48px; }
+#email-body textarea { min-height: 180px; resize: vertical; }
+#conclusion textarea { min-height: 88px; }
+#email-subject textarea:focus,
+#email-body textarea:focus {
+    border-color: #f45d00;
+    outline: 2px solid #f45d0033;
+    outline-offset: 1px;
+}
+
+.analyze-button {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 16px;
+    border: 1px solid #f45d00 !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+    background: #f45d00 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: background 120ms ease;
+}
+.analyze-button:hover { background: #ff711b !important; }
+.analyze-button:focus-visible { outline: 2px solid #ffaf7c; outline-offset: 3px; }
+
+#result-card { margin-top: 2px; }
+#result-status { min-height: 0; padding: 0 0 6px; border: 0; background: transparent; }
+.verdict {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.verdict-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.verdict--phishing { color: #ff947c; }
+.verdict--safe { color: #7fd6a7; }
+
+#analysis-grid {
+    gap: 20px !important;
+    margin-top: 12px;
+    align-items: stretch;
+}
+#audit-col,
+#shap-col {
+    min-width: 0;
+}
+
+#technical-audit,
+#qwen-evidence { margin-top: 8px; border: 0; background: transparent; box-shadow: none; }
+#technical-audit { margin-top: 0; height: 100%; }
+#qwen-evidence { margin-top: 14px; }
+#technical-audit table,
+#qwen-evidence table { width: 100%; border-color: #383838; color: #eee; background: #101010; font-size: 13.5px; }
+#technical-audit th,
+#technical-audit td,
+#qwen-evidence th,
+#qwen-evidence td {
+    border-color: #383838 !important;
+    color: #eee;
+    background: #101010;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+#technical-audit th,
+#qwen-evidence th { font-weight: 600; }
+#technical-audit th:first-child,
+#technical-audit td:first-child { width: 34%; }
+#qwen-evidence th:first-child,
+#qwen-evidence td:first-child { width: 14%; }
+#qwen-evidence th:nth-child(2),
+#qwen-evidence td:nth-child(2) { width: 42%; }
+
+#shap-plot { min-height: 310px; height: 100%; margin-top: 0; }
+#shap-plot img { width: 100%; max-height: 420px; object-fit: contain; }
+footer { display: none !important; }
+
+@media (max-width: 980px) {
+    .gradio-container { padding: 20px 20px 34px !important; }
+    #analysis-grid {
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+    #audit-col,
+    #shap-col {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .gradio-container { padding: 18px 14px 28px !important; }
+    #page-title h1 { font-size: 25px; }
+    #email-tabs [role="tablist"] { margin-bottom: 16px; }
+    #text-inputs,
+    #result-card { padding: 12px; }
+    #email-body textarea { min-height: 170px; }
+    #shap-plot { min-height: 220px; }
+}

@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local caches & temporary files
+local_cache/
+nul
+.DS_Store
+Thumbs.db
+
+# Large datasets (Kaggle raw & processed parquet)
+data/raw/
+data/processed/
+
+# Large model weights (>100MB GitHub limit)
+models/xlmr_phishing/
+models/xlmr_phishing_onnx/
+models/checkpoints_xlmr_backup/
+models/ollama_models/*
+!models/ollama_models/.gitkeep
+
+# Internal thesis drafts / large proof PDFs (bỏ 2 dòng này nếu muốn backup cả bản thảo vào repo Private)
+reports/chapter2_work/
+reports/*.docx
+# # Environment & Secrets
+# .env
+# .venv/
+# venv/
+# __pycache__/
+# *.py[cod]
+# *$py.class
+# .ipynb_checkpoints/
+# .pytest_cache/
+
+# # Local caches & temporary checkpoints
+# local_cache/
+# models/checkpoints_xlmr_backup/
+# nul
+# # OS files
+# .DS_Store
+# Thumbs.db

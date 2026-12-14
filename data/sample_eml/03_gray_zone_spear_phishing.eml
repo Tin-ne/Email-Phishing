@@ -1,0 +1,29 @@
+Return-Path: <hr-portal@corp-benefits-review.info>
+Received: from mail.corp-benefits-review.info (mail.corp-benefits-review.info [103.45.88.19])
+        by mx.enterprise.vn with ESMTP; Tue, 12 May 2026 14:20:10 +0700
+Authentication-Results: mx.enterprise.vn;
+       spf=neutral (103.45.88.19 is neither permitted nor denied) smtp.mailfrom=hr-portal@corp-benefits-review.info;
+       dkim=none;
+       dmarc=none header.from=corp-benefits-review.info
+Date: Tue, 12 May 2026 14:20:05 +0700
+From: Internal HR Operations <hr-portal@corp-benefits-review.info>
+Reply-To: hr.payroll.confirm@outlook.com
+To: staff-member@enterprise.vn
+Subject: Q2 Payroll Tax Adjustment & Direct Deposit Confirmation
+Message-ID: <202605121420.hr@corp-benefits-review.info>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi colleague,
+
+As part of our Q2 semi-annual audit, Finance and HR are reconciling employee direct deposit records prior to Friday's disbursement cycle.
+
+Please review your current bank routing summary on the external portal below and sign in with your corporate SSO credentials before 5:00 PM Thursday so your May salary schedule is not delayed:
+
+https://sso-enterprise-login.corp-benefits-review.info/payroll/confirm
+
+If you have questions regarding tax withholding brackets, simply reply to this email.
+
+Kind regards,
+People & Payroll Operations Team

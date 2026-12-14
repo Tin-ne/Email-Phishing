@@ -1,0 +1,57 @@
+Return-Path: <bounce-ap@mail-dispatch-relay.example.invalid>
+Received: from mta-out-04.mail-dispatch-relay.example.invalid (mta-out-04.mail-dispatch-relay.example.invalid [203.0.113.42])
+        by mx1.acmecorp.example with ESMTPS id r48si912041plk.19.2026.12.08.14.22.11
+        for <finance.ap@acmecorp.example>; Tue, 08 Dec 2026 14:22:11 +0700 (ICT)
+Received-SPF: softfail (mx1.acmecorp.example: domain of transitioning bounce-ap@mail-dispatch-relay.example.invalid does not designate 203.0.113.42 as permitted sender) client-ip=203.0.113.42;
+Authentication-Results: mx1.acmecorp.example;
+       spf=softfail smtp.mailfrom=bounce-ap@mail-dispatch-relay.example.invalid;
+       dkim=none (message not signed);
+       dmarc=none header.from=northstar-logistics-billing.example.invalid
+Date: Tue, 08 Dec 2026 14:22:04 +0700
+From: Claire Bennett - Accounts Receivable <c.bennett@northstar-logistics-billing.example.invalid>
+Reply-To: claire.ar.settlements@webmail-box.example
+To: Accounts Payable Team <finance.ap@acmecorp.example>
+Subject: Follow-up on Q4 Freight Reconciliation (Statement #NS-4418)
+Message-ID: <20261208142204.ns4418@northstar-logistics-billing.example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="===============BOUNDARY_EVASIVE_EN_06=="
+
+--===============BOUNDARY_EVASIVE_EN_06==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi Accounts Payable team,
+
+Hope your week is going smoothly. Following up on our brief note from last Friday regarding the Q4 freight reconciliation under Statement #NS-4418.
+
+Our treasury office recently completed a routine banking migration for our regional clearing desk. Before your Thursday settlement run, could you kindly review the updated remittance schedule and confirm whether our revised routing memo has been reflected on your side?
+
+You can view the reconciled ledger copy directly on our shared client portal:
+https://portal.northstar-logistics.example/statements/NS-4418
+
+If anything looks slightly off compared to your purchase order records, feel free to reply directly to this thread and I will coordinate with our audit coordinator right away.
+
+Warm regards,
+Claire Bennett
+Senior Billing Coordinator | Northstar Logistics (Example Corp)
+Website: https://northstar-logistics.example
+
+--===============BOUNDARY_EVASIVE_EN_06==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html>
+<body style="font-family: Arial, sans-serif; font-size: 14px; color: #222222; line-height: 1.6;">
+<p>Hi Accounts Payable team,</p>
+<p>Hope your week is going smoothly. Following up on our brief note from last Friday regarding the Q4 freight reconciliation under <b>Statement #NS-4418</b>.</p>
+<p>Our treasury office recently completed a routine banking migration for our regional clearing desk. Before your Thursday settlement run, could you kindly review the updated remittance schedule and confirm whether our revised routing memo has been reflected on your side?</p>
+<p>You can view the reconciled ledger copy directly on our shared client portal:<br/>
+<a href="https://sso-docs-viewer.northstar-logistics-billing.example.invalid/auth/session?ref=NS-4418">https://portal.northstar-logistics.example/statements/NS-4418</a></p>
+<p>If anything looks slightly off compared to your purchase order records, feel free to reply directly to this thread and I will coordinate with our audit coordinator right away.</p>
+<p>Warm regards,<br/>
+<b>Claire Bennett</b><br/>
+Senior Billing Coordinator | Northstar Logistics (Example Corp)<br/>
+<span style="color: #666666; font-size: 12px;">https://northstar-logistics.example</span></p>
+</body>
+</html>
+--===============BOUNDARY_EVASIVE_EN_06==--

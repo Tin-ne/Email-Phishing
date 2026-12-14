@@ -1,0 +1,93 @@
+# ==============================================================================
+# CẤU HÌNH HUẤN LUYỆN & DỮ LIỆU TẦNG 1 (XLM-RoBERTa + LightGBM Stacking)
+# Kiến trúc 100% Local On-Premise Python (GPU RTX 4050 + CPU Đa luồng)
+# ==============================================================================
+
+project:
+  name: "phishing-tiered-ai"
+  seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  # 4 bộ dữ liệu gốc chuẩn 7 cột (sender, receiver, date, subject, body, urls, label)
+  kaggle_files:
+    - name: "CEAS_08"
+      filenames: ["CEAS_08.csv"]
+      lang: "en"
+    - name: "Nazario"
+      filenames: ["Nazario.csv"]
+      lang: "en"
+    - name: "Nigerian_Fraud"
+      filenames: ["Nigerian_Fraud.csv"]
+      lang: "en"
+    - name: "SpamAssassin"
+      filenames: ["SpamAssassin.csv", "SpamAssasin.csv"]
+      lang: "en"
+
+  # Mở rộng thêm bộ dữ liệu email tiếng Việt sau này (đặt file vào data/raw/ và bỏ chú thích):
+  extra_datasets: []
+  # extra_datasets:
+  #   - name: "VI_Phishing"
+  #     filenames: ["vi_phishing.csv"]
+  #     lang: "vi"
+  #     column_mapping:
+  #       subject: "subject"
+  #       body: "body"
+  #       label: "label"
+
+  # Tỷ lệ chia Stratified Split cố định (tổng = 1.0)
+  split_ratios:
+    train_xlmr: 0.50
+    train_lgbm: 0.20
+    val: 0.10
+    test: 0.20
+
+  cleaning:
+    drop_mbox_internal: true       # Loại bỏ bản tin giả mbox "DON'T DELETE THIS MESSAGE -- FOLDER INTERNAL DATA"
+    min_text_length: 5
+    max_body_chars_for_clean: 50000
+
+xlmr:
+  pretrained_model_name: "xlm-roberta-base"
+  saved_model_dir: "models/xlmr_phishing"
+  onnx_model_dir: "models/xlmr_phishing_onnx"
+  max_length: 256
+  epochs: 3
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 8   # Vừa khít 6GB VRAM của RTX 4050 (kết hợp grad_accum=4 -> effective batch = 32)
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 4
+  fp16: true                       # Tự động bật Mixed Precision trên CUDA GPU
+  save_total_limit: 1              # Chỉ giữ 1 checkpoint tạm mới nhất trong local_cache/
+  use_onnx_if_available: true
+  # Đồng thiết kế GPU kép trên RTX 4050 (6 GB VRAM) khi kết hợp với Qwen2.5-3B:
+  # - XLM-RoBERTa suy luận GPU FP16 chỉ tốn ~0.55 GB VRAM (~20ms/email).
+  # - Qwen2.5-3B (4-bit Q4_K_M) tốn ~2.3 GB VRAM (~3s/email).
+  # - Tổng VRAM cả 2 tầng ~2.9 GB / 6.0 GB -> chạy 100% trên GPU, cực nhanh và mượt!
+  inference_device: "cuda"         # "cuda" (khuyên dùng cùng Qwen2.5-3B trên RTX 4050) | "cpu" | "auto"
+
+lightgbm:
+  saved_model_path: "models/lgbm_stacking.joblib"
+  feature_columns_path: "models/feature_columns.json"
+  shap_top_k: 5
+  params:
+    objective: "binary"
+    metric: "binary_logloss"
+    boosting_type: "gbdt"
+    n_estimators: 500
+    learning_rate: 0.03
+    num_leaves: 31
+    max_depth: 6
+    min_child_samples: 30
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    class_weight: "balanced"
+    random_state: 42
+    n_jobs: -1
+    verbose: -1
+  early_stopping_rounds: 40

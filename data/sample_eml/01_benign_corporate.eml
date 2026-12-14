@@ -1,0 +1,42 @@
+Return-Path: <notifications@github.com>
+Received: from smtp.github.com (smtp.github.com [192.30.252.195])
+        by mx.google.com with ESMTPS id q12si849201plk.42.2026.05.10.09.15.00
+        for <student@ctu.edu.vn>; Sun, 10 May 2026 09:15:00 +0700 (ICT)
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@github.com header.s=pf2023 header.b=AbCdEf12;
+       spf=pass (google.com: domain of notifications@github.com designates 192.30.252.195 as permitted sender) smtp.mailfrom=notifications@github.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=github.com
+Date: Sun, 10 May 2026 09:14:58 +0700
+From: GitHub Notifications <notifications@github.com>
+Reply-To: notifications@github.com
+To: student@ctu.edu.vn
+Subject: [phishing-tiered-ai] Pull Request #14 merged: Add unit tests for EML parser
+Message-ID: <pr-14-merged-20260510@github.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============BOUNDARY_SAFE_001=="
+
+--===============BOUNDARY_SAFE_001==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hello team,
+
+Pull request #14 ("Add unit tests for EML parser and SHAP chart export") has been reviewed and merged into main by @mentor-attt.
+
+Summary of changes:
+- Added 12 unit tests covering MIME multipart parsing and header decoding.
+- Updated documentation in docs/architecture_notes.pdf.
+
+You can view the commit diff on our repository page:
+https://github.com/org-attt/phishing-tiered-ai/pull/14
+
+Best regards,
+GitHub CI Notification Bot
+
+--===============BOUNDARY_SAFE_001==
+Content-Type: application/pdf; name="architecture_notes.pdf"
+Content-Disposition: attachment; filename="architecture_notes.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCg==
+--===============BOUNDARY_SAFE_001==--

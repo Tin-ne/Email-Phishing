@@ -1,0 +1,37 @@
+{
+  "feature_columns": [
+    "p_xlmr",
+    "url_count",
+    "has_ip_url",
+    "shortened_url_count",
+    "suspicious_tld_count",
+    "deceptive_url_count",
+    "sender_freemail_or_missing",
+    "sender_brand_spoof",
+    "subject_length",
+    "subject_caps_ratio",
+    "body_length_chars",
+    "body_caps_ratio",
+    "exclamation_question_count",
+    "currency_mention_count",
+    "urgency_keyword_count",
+    "html_tag_count"
+  ],
+  "structural_columns": [
+    "url_count",
+    "has_ip_url",
+    "shortened_url_count",
+    "suspicious_tld_count",
+    "deceptive_url_count",
+    "sender_freemail_or_missing",
+    "sender_brand_spoof",
+    "subject_length",
+    "subject_caps_ratio",
+    "body_length_chars",
+    "body_caps_ratio",
+    "exclamation_question_count",
+    "currency_mention_count",
+    "urgency_keyword_count",
+    "html_tag_count"
+  ]
+}

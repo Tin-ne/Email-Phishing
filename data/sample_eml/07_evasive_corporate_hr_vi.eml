@@ -1,0 +1,55 @@
+Return-Path: <noreply-system@mailer-gateway-vn.example.invalid>
+Received: from relay-02.mailer-gateway-vn.example.invalid (relay-02.mailer-gateway-vn.example.invalid [198.51.100.77])
+        by mail.minhkhang.example with ESMTPS id k92si551082hcm.07.2026.12.09.08.45.18
+        for <nhansu.team@minhkhang.example>; Wed, 09 Dec 2026 08:45:18 +0700 (ICT)
+Received-SPF: neutral (mail.minhkhang.example: 198.51.100.77 is neither permitted nor denied by domain of mailer-gateway-vn.example.invalid) client-ip=198.51.100.77;
+Authentication-Results: mail.minhkhang.example;
+       spf=neutral smtp.mailfrom=noreply-system@mailer-gateway-vn.example.invalid;
+       dkim=fail (body hash did not verify) header.d=hoso-minhkhang-portal.example.invalid;
+       dmarc=none header.from=hoso-minhkhang-portal.example.invalid
+Date: Wed, 09 Dec 2026 08:45:10 +0700
+From: Bộ phận Hành chính Nhân sự - Minh Khang <thongbao@hoso-minhkhang-portal.example.invalid>
+Reply-To: ketoan.doichieu.2026@gmail.com
+To: Toàn thể Nhân sự <nhansu.team@minhkhang.example>
+Subject: Rà soát phụ lục điều chỉnh phụ cấp và thông tin hoàn thuế cuối năm 2026
+Message-ID: <20261209084510.hr2026@hoso-minhkhang-portal.example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="===============BOUNDARY_EVASIVE_VI_07=="
+
+--===============BOUNDARY_EVASIVE_VI_07==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Thân gửi anh/chị trong công ty,
+
+Nhằm chuẩn bị cho kỳ quyết toán cuối năm tài chính 2026, Bộ phận Hành chính Nhân sự phối hợp cùng Phòng Kế toán đang tiến hành rà soát lại thông tin người phụ thuộc và danh mục phụ cấp theo quy chế nội bộ mới ban hành đầu tháng 12.
+
+Để tránh sai sót trong bảng tổng hợp thu nhập cá nhân khi gửi hồ sơ lên cổng kế toán, kính nhờ anh/chị dành ít phút đối chiếu lại thông tin cá nhân và xác nhận bảng kê điện tử tại cổng thông tin nội bộ trước 16h30 chiều thứ Sáu tuần này:
+
+https://noibo.minhkhang.example/quyet-toan-2026
+
+Trường hợp cần bổ sung chứng từ hoặc điều chỉnh số hiệu tài khoản nhận phụ cấp, anh/chị có thể phản hồi trực tiếp qua thư này để chuyên viên phụ trách hỗ trợ kịp thời.
+
+Cảm ơn anh/chị đã phối hợp,
+Trân trọng,
+Bộ phận Hành chính Nhân sự
+Công ty Cổ phần Minh Khang (Dữ liệu kiểm thử mẫu)
+
+--===============BOUNDARY_EVASIVE_VI_07==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html>
+<body style="font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.65;">
+<p>Thân gửi anh/chị trong công ty,</p>
+<p>Nhằm chuẩn bị cho kỳ quyết toán cuối năm tài chính 2026, Bộ phận Hành chính Nhân sự phối hợp cùng Phòng Kế toán đang tiến hành rà soát lại thông tin người phụ thuộc và danh mục phụ cấp theo quy chế nội bộ mới ban hành đầu tháng 12.</p>
+<p>Để tránh sai sót trong bảng tổng hợp thu nhập cá nhân khi gửi hồ sơ lên cổng kế toán, kính nhờ anh/chị dành ít phút đối chiếu lại thông tin cá nhân và xác nhận bảng kê điện tử tại cổng thông tin nội bộ trước 16h30 chiều thứ Sáu tuần này:</p>
+<p><a href="https://xacnhan-sso.hoso-minhkhang-portal.example.invalid/kiem-tra-ho-so?ky=2026Q4">https://noibo.minhkhang.example/quyet-toan-2026</a></p>
+<p>Trường hợp cần bổ sung chứng từ hoặc điều chỉnh số hiệu tài khoản nhận phụ cấp, anh/chị có thể phản hồi trực tiếp qua thư này để chuyên viên phụ trách hỗ trợ kịp thời.</p>
+<p>Cảm ơn anh/chị đã phối hợp,<br/>
+Trân trọng,<br/>
+<b>Bộ phận Hành chính Nhân sự</b><br/>
+Công ty Cổ phần Minh Khang (Dữ liệu kiểm thử mẫu)</p>
+</body>
+</html>
+--===============BOUNDARY_EVASIVE_VI_07==--

@@ -1,0 +1,42 @@
+{
+  "architecture_mode": "100% Offline On-Premise (Tier 1 CPU + Qwen2.5-7B Local Ollama GPU)",
+  "total_test_samples": 9916,
+  "router_distribution": {
+    "safe_fast_path_ratio": 0.4293,
+    "gray_zone_ratio": 0.0035,
+    "high_risk_ratio": 0.5672
+  },
+  "architectures": [
+    {
+      "name": "1. XLM-RoBERTa Only (Text Branch)",
+      "accuracy": 0.9948,
+      "precision": 0.9954,
+      "recall": 0.9954,
+      "f1": 0.9954,
+      "roc_auc": 0.9993
+    },
+    {
+      "name": "2. Tier 1 Hybrid Stacking (XLM-R + 15 Structural LightGBM)",
+      "accuracy": 0.9945,
+      "precision": 0.9954,
+      "recall": 0.9949,
+      "f1": 0.9951,
+      "roc_auc": 0.9994
+    },
+    {
+      "name": "3. Full 2-Tier Offline System (Tier 1 + Router + Qwen2.5-7B Local)",
+      "accuracy": 0.9944,
+      "precision": 0.9954,
+      "recall": 0.9947,
+      "f1": 0.995
+    }
+  ],
+  "gray_zone_adjudication_comparison": {
+    "evaluated_gray_samples": 35,
+    "tier1_gray_zone_f1": 0.6316,
+    "tier2_qwen7b_gray_zone_f1": 0.5946,
+    "tier1_gray_zone_acc": 0.6,
+    "tier2_qwen7b_gray_zone_acc": 0.5714,
+    "avg_tier2_latency_ms": 2226.62
+  }
+}

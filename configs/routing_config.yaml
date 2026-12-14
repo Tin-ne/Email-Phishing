@@ -1,0 +1,60 @@
+# ==============================================================================
+# CẤU HÌNH BỘ ĐỊNH TUYẾN PHÂN TẦNG (ROUTER) & TẦNG 2 (QWEN2.5-3B CỤC BỘ - OLLAMA)
+# Kiến trúc 100% Offline On-Premise: Chạy đồng thời Tầng 1 + Tầng 2 trên GPU RTX 4050 6GB
+# ==============================================================================
+
+router:
+  t_low: 0.25                      # P_Tier1 < 0.25 -> SAFE (bỏ qua LLM, trả kết quả tức thì ~20ms)
+  t_high: 0.75                     # P_Tier1 > 0.75 -> HIGH_RISK / PHISHING (khóa cứng nhãn PHISHING, gọi Qwen giải thích)
+                                   # 0.25 <= P_Tier1 <= 0.75 -> GRAY_ZONE (gọi Qwen2.5-3B phân tích sâu & chốt nhãn)
+  escalate_on_critical_audit: true # Nếu file .eml có cảnh báo kỹ thuật CRITICAL (SPF/DKIM fail + đính kèm nguy hiểm / Prompt Injection), ép đẩy lên Tầng 2 dù P_Tier1 < 0.25
+
+tier2_llm:
+  provider: "ollama"               # Chạy 100% cục bộ qua Ollama Local Server
+  base_url: "http://127.0.0.1:11434"
+  ollama_models_dir: "models/ollama_models"  # Lưu trọn gói trọng số ~1.9GB ngay trong thư mục đồ án trên ổ D:
+  model_name: "qwen2.5:3b"         # Qwen2.5-3B-Instruct (4-bit Q4_K_M ~1.9GB, nằm gọn 100% GPU RTX 4050, ~3s/email)
+  fallback_model_name: "qwen2.5:1.5b"
+  temperature: 0.1                 # Nhiệt độ thấp để xuất JSON ổn định và trích dẫn nguyên văn chính xác
+  num_ctx: 4096                    # Đủ dài cho toàn bộ Email + SHAP + Header Audit (~0.25GB KV-cache với GQA 2KV)
+  max_output_tokens: 800           # Độ dài báo cáo JSON tiếng Việt tối ưu cho phản hồi nhanh ~3 giây
+  keep_alive: "30m"                # Giữ mô hình trên VRAM RTX 4050 trong 30 phút để các email sau phản hồi tức thì
+  timeout_seconds: 90
+  max_retries: 2
+  retry_base_delay_sec: 1.0
+  enable_disk_cache: true          # Lưu cache kết quả Qwen theo SHA-256 tại local_cache/ để tái lập thực nghiệm nhanh
+
+  # Giới hạn độ dài nội dung email đưa vào LLM
+  max_email_chars_for_llm: 6000
+
+  prompts:
+    analyze_gray_zone: "configs/prompts/analyze_gray_zone.txt"
+    explain_high_risk: "configs/prompts/explain_high_risk.txt"
+
+verifier:
+  fuzzy_match_threshold: 0.85      # Ngưỡng tương đồng tối thiểu nếu khoảng trắng/xuống dòng bị chuẩn hóa nhẹ
+  min_quote_chars: 6               # Độ dài tối thiểu của một trích dẫn hợp lệ
+  flag_unverified_quotes: true     # Đánh dấu cảnh báo nếu LLM trích dẫn câu không tồn tại trong email gốc
+
+security_audit:
+  risky_attachment_extensions:
+    - ".exe"
+    - ".scr"
+    - ".bat"
+    - ".cmd"
+    - ".ps1"
+    - ".vbs"
+    - ".js"
+    - ".hta"
+    - ".iso"
+    - ".img"
+    - ".lnk"
+    - ".jar"
+    - ".msi"
+    - ".dll"
+    - ".docm"
+    - ".xlsm"
+    - ".pptm"
+    - ".html"
+    - ".htm"
+    - ".svg"

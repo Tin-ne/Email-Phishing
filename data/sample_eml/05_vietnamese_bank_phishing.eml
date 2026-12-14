@@ -1,0 +1,27 @@
+Return-Path: <cskh@vietcombank-xacminh-247.top>
+Received: from mail.vietcombank-xacminh-247.top ([45.142.122.71])
+        by mx.khachhang.vn with ESMTP; Thu, 14 May 2026 08:30:12 +0700
+Authentication-Results: mx.khachhang.vn;
+       spf=fail smtp.mailfrom=cskh@vietcombank-xacminh-247.top;
+       dkim=none;
+       dmarc=fail header.from=vietcombank-xacminh-247.top
+Date: Thu, 14 May 2026 08:30:00 +0700
+From: "Ngân hàng Vietcombank <cskh@vietcombank.com.vn>" <cskh@vietcombank-xacminh-247.top>
+Reply-To: hotro.xacminh.tk247@gmail.com
+To: nguyenvana@khachhang.vn
+Subject: KHẨN CẤP: Tài khoản VCB Digibank của Quý khách bị tạm khóa do chưa cập nhật sinh trắc học!
+Message-ID: <vcb-alert-88291@vietcombank-xacminh-247.top>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html>
+<body>
+<p>Kính gửi Quý khách hàng,</p>
+<p>Hệ thống bảo mật phát hiện tài khoản ngân hàng của Quý khách có giao dịch bất thường trị giá <b>35.000.000 VNĐ</b> và chưa hoàn tất xác minh sinh trắc học theo quy định mới.</p>
+<p>Tài khoản của Quý khách sẽ bị <b>TẠM KHÓA NGAY LẬP TỨC</b> sau 2 giờ nữa nếu không xác nhận mật khẩu và mã OTP.</p>
+<p>Vui lòng truy cập cổng xác minh chính thức tại đây để mở khóa tài khoản:
+<a href="http://vietcombank-xacminh-247.top/dang-nhap-otp">https://vcbdigibank.vietcombank.com.vn/xac-minh</a></p>
+<p>Trân trọng,<br/>Trung tâm Bảo mật &amp; Chăm sóc Khách hàng</p>
+</body>
+</html>
